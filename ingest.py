@@ -7,11 +7,12 @@ from langchain_core.documents import Document
 from pypdf import PdfReader
 import shutil
 
+
 shutil.rmtree(CHROMA_DIR, ignore_errors=True)
 
-embeddings = OllamaEmbeddings(model=EMBER_MODEL)
+embedder = OllamaEmbeddings(model=EMBER_MODEL)
 splitter = RecursiveCharacterTextSplitter(chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
-chroma = Chroma(persist_directory=CHROMA_DIR, embedding_function=embeddings )
+chroma = Chroma(persist_directory=CHROMA_DIR, embedding_function=embedder)
 
 docs = []
 
